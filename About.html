@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Offline Student File Upload</title>
+
+    <link rel="stylesheet" href="../CSS/Dashboard.css">
+    <link rel="stylesheet" href="../CSS/About.css">
+</head>
+
+<body>
+
+    <div class="Frame-box">
+        <!-- decorative box placed at the top-right of the frame -->
+        <img class="box-top-right" src="../Images/Boxes/Box Design 1.svg" alt="" aria-hidden="true" />
+        <!-- Storage summary overlay (shows max/used/free) -->
+        <div class="box-storage" id="box-storage" aria-hidden="false">
+            <div class="box-storage__title">Storage</div>
+            <div class="box-storage__numbers">
+                <div id="storage-max">Max: —</div>
+                <div id="storage-used">Used: —</div>
+                <div id="storage-free">Free: —</div>
+            </div>
+            <div class="box-storage__bar">
+                <div id="storage-bar-fill" class="box-storage__fill" style="width:0%"></div>
+            </div>
+        </div>
+
+        <div class="header-row">
+            <div class="left-column">
+                <div class="selection-row">
+                    <div class="selection-wrap" aria-hidden="false">
+                        <!-- decorative ellipse anchored to the selection spot -->
+                        <img class="ellipse-spot" src="../Images/Icons/Ellipse 1.svg" alt="" aria-hidden="true" />
+                        <img class="icon selection" src="../Images/Icons/Selection.svg" alt="Selection icon" />
+                    </div>
+                    <h1>About</h1>
+                </div>
+
+                <nav class="icon-list" aria-label="Main icons">
+                    <button id="login-btn-header" class="auth-btn-header" aria-label="Login/Register" title="Login or Register">🔐 Sign In</button>
+                    <a href="./Dashboard.html">
+                        <button class="icon-btn" aria-label="Home" title="Home">
+                            <img class="icon small home" src="../Images/Icons/Home Icon Default.svg" alt="Home" />
+                        </button>
+                    </a>
+
+                    <button class="icon-btn" id="upload-btn-about" aria-label="Upload" title="Upload">
+                        <img class="icon small" src="../Images/Icons/Upload icon.svg" alt="Upload" />
+                    </button>
+
+                    <a href="./Folder.html">
+                        <button class="icon-btn" aria-label="Folder" title="Folder">
+                            <img class="icon small" src="../Images/Icons/Folder icon.svg" alt="Folder" />
+                        </button>
+                    </a>
+
+                    <a href="./Settings.html">
+                        <button class="icon-btn" aria-label="Settings" title="Settings">
+                            <img class="icon small" src="../Images/Icons/Settings icon.svg" alt="Settings" />
+                        </button>
+                    </a>
+
+                    <div class="home-wrap">
+                        <button class="icon-btn" aria-label="About" title="About">
+                            <img class="icon small" src="../Images/Icons/About Icon Selected.svg" alt="About" />
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <!-- About Content -->
+        <div class="about-scroll-box">
+        <main class="about-manager">
+            <div class="about-header">
+                <h2>About Offline Student File Upload</h2>
+                <p class="about-subtitle">Your offline-first file management solution</p>
+            </div>
+
+            <!-- Overview Section -->
+            <section class="about-section">
+                <h3>📋 Overview</h3>
+                <div class="about-content">
+                    <p>Offline Student File Upload is a powerful web-based application designed to help students and professionals manage files efficiently, even without an internet connection. Our system uses IndexedDB (client-side storage) to keep your files safe locally until you're ready to sync them.</p>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="about-section">
+                <h3>✨ Key Features</h3>
+                <div class="about-content">
+                    <ul class="feature-list">
+                        <li><strong>🔓 User Authentication</strong> - Secure login and registration system to keep your data private</li>
+                        <li><strong>📦 Local Storage</strong> - Files are stored locally in your browser using IndexedDB for instant access</li>
+                        <li><strong>📁 File Organization</strong> - Create folders, organize files by type, and manage your content hierarchy</li>
+                        <li><strong>🔍 Advanced Folder Stats</strong> - See total size and item count for each folder instantly</li>
+                        <li><strong>🎯 List & Grid Views</strong> - Toggle between detailed list view and visual grid view</li>
+                        <li><strong>⏱️ Timestamps</strong> - Track when files were uploaded with precise date and time</li>
+                        <li><strong>🎨 Customizable Appearance</strong> - Dark mode, font size adjustment, and color scheme customization</li>
+                        <li><strong>⌨️ Keyboard Shortcuts</strong> - Quick navigation with Ctrl+H (Home), Ctrl+P (Upload), Ctrl+F (Folder), Ctrl+S (Settings)</li>
+                        <li><strong>📤 Drag & Drop</strong> - Easily move files between folders with click-and-hold drag support</li>
+                        <li><strong>⚡ Real-time Upload Progress</strong> - Visual progress bar and status updates</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section class="about-section">
+                <h3>⚙️ How It Works</h3>
+                <div class="about-content">
+                    <ol class="steps-list">
+                        <li><strong>Register or Login</strong> - Create an account to get started (click the Sign In button)</li>
+                        <li><strong>Upload Files</strong> - Use Ctrl+P or click Upload to add files via drag-drop or file picker</li>
+                        <li><strong>Organize</strong> - Create folders and organize your files by category</li>
+                        <li><strong>Track Progress</strong> - Monitor upload status and progress in real-time</li>
+                        <li><strong>Manage</strong> - Download, rename, move, or delete files as needed</li>
+                        <li><strong>Customize</strong> - Adjust settings to match your preferences</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Technical Details Section -->
+            <section class="about-section">
+                <h3>🛠️ Technical Details</h3>
+                <div class="about-content">
+                    <p><strong>Technology Stack:</strong></p>
+                    <ul class="tech-list">
+                        <li>Frontend: HTML5, CSS3, Vanilla JavaScript</li>
+                        <li>Storage: IndexedDB (browser local storage)</li>
+                        <li>Authentication: Client-side user management</li>
+                        <li>No external dependencies or backend required</li>
+                        <li>Works offline-first with full functionality</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Privacy & Data Section -->
+            <section class="about-section">
+                <h3>🔒 Privacy & Data</h3>
+                <div class="about-content">
+                    <p><strong>Your data is yours:</strong></p>
+                    <ul class="privacy-list">
+                        <li>✓ All files stored locally on YOUR device</li>
+                        <li>✓ No data sent to external servers</li>
+                        <li>✓ No tracking or analytics</li>
+                        <li>✓ You control what gets stored and deleted</li>
+                        <li>✓ Passwords are stored locally (use strong passwords)</li>
+                        <li>Note: Data persists until you clear browser storage</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Keyboard Shortcuts Section -->
+            <section class="about-section">
+                <h3>⌨️ Keyboard Shortcuts</h3>
+                <div class="about-content">
+                    <div class="shortcuts-grid-about">
+                        <div class="shortcut-item-about">
+                            <span class="shortcut-key-about">Ctrl + H</span>
+                            <span class="shortcut-desc-about">Go to Home/Dashboard</span>
+                        </div>
+                        <div class="shortcut-item-about">
+                            <span class="shortcut-key-about">Ctrl + P</span>
+                            <span class="shortcut-desc-about">Open Upload Panel</span>
+                        </div>
+                        <div class="shortcut-item-about">
+                            <span class="shortcut-key-about">Ctrl + F</span>
+                            <span class="shortcut-desc-about">Go to Folder Manager</span>
+                        </div>
+                        <div class="shortcut-item-about">
+                            <span class="shortcut-key-about">Ctrl + S</span>
+                            <span class="shortcut-desc-about">Go to Settings</span>
+                        </div>
+                        <div class="shortcut-item-about">
+                            <span class="shortcut-key-about">Escape</span>
+                            <span class="shortcut-desc-about">Close any open panel</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tips & Best Practices Section -->
+            <section class="about-section">
+                <h3>💡 Tips & Best Practices</h3>
+                <div class="about-content">
+                    <ul class="tips-list">
+                        <li>Organize files into folders by project or subject</li>
+                        <li>Use descriptive file names for easy searching</li>
+                        <li>Clear cache periodically from Settings to free up space</li>
+                        <li>Create strong passwords with mixed characters</li>
+                        <li>Use auto-organize feature in Settings to organize by file type automatically</li>
+                        <li>Check folder stats to monitor storage usage</li>
+                        <li>Use the progress bar to track upload activity</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Support Section -->
+            <section class="about-section">
+                <h3>📧 Support & Feedback</h3>
+                <div class="about-content">
+                    <p>Have questions or suggestions? Here are ways to get help:</p>
+                    <ul class="support-list">
+                        <li>📖 Check the Settings page for customization options</li>
+                        <li>⌨️ Use keyboard shortcuts for faster navigation</li>
+                        <li>🆘 Clear your browser cache if experiencing issues</li>
+                        <li>💬 Report bugs or suggest features</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Version & Credits Section -->
+            <section class="about-section">
+                <h3>ℹ️ Version & Credits</h3>
+                <div class="about-content">
+                    <p><strong>Application Version:</strong> 1.0.0</p>
+                    <p><strong>Last Updated:</strong> November 2025</p>
+                    <p><strong>Built with:</strong> HTML5, CSS3, Vanilla JavaScript</p>
+                    <p><strong>License:</strong> MIT</p>
+                </div>
+            </section>
+
+        </main>
+        </div>
+    </div>
+
+    <!-- Upload panel with drag-drop zone (copied from Dashboard) -->
+    <div id="upload-panel" class="upload-panel" aria-hidden="true" style="display:none;">
+        <div class="upload-panel__backdrop"></div>
+        <div class="upload-panel__box" role="dialog" aria-modal="true" aria-label="Upload files">
+            <button id="upload-close" class="upload-close" aria-label="Close">×</button>
+            <h3>Upload Files</h3>
+            <div id="upload-drop-zone" class="upload-drop-zone" tabindex="0">
+                <p>Drag files here or click to select</p>
+            </div>
+            <input id="upload-input" type="file" multiple style="display:none;" />
+            <div id="upload-status" class="upload-status"></div>
+        </div>
+    </div>
+
+    <script src="../JS/upload-db.js"></script>
+    <script src="../JS/dashboard-upload-ui.js" defer></script>
+    <script src="../JS/keyboard-shortcuts.js" defer></script>
+    <script src="../JS/auth-manager.js" defer></script>
+    <script src="../JS/apply-settings.js" defer></script>
+    <script src="../JS/storage-panel.js" defer></script>
+    <script src="../JS/upload-icon-animation.js" defer></script>
+
+    <!-- Login & Register panels -->
+    <div id="login-panel" class="upload-panel" aria-hidden="true" style="display:none;">
+        <div class="upload-panel__backdrop"></div>
+        <div class="upload-panel__box" role="dialog" aria-modal="true" aria-label="Login">
+            <button id="login-close" class="upload-close" aria-label="Close">×</button>
+            <h3>Login</h3>
+            <div id="login-form-container">
+                <input id="login-email" type="text" placeholder="Email or Username" class="auth-input">
+                <input id="login-password" type="password" placeholder="Password" class="auth-input">
+                <button id="login-submit" class="auth-btn auth-btn--primary">Login</button>
+                <p class="auth-toggle">Don't have an account? <button id="toggle-register" class="toggle-link">Register</button></p>
+                <div id="login-error" class="auth-error"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="register-panel" class="upload-panel" aria-hidden="true" style="display:none;">
+        <div class="upload-panel__backdrop"></div>
+        <div class="upload-panel__box" role="dialog" aria-modal="true" aria-label="Register">
+            <button id="register-close" class="upload-close" aria-label="Close">×</button>
+            <h3>Register</h3>
+            <div id="register-form-container">
+                <input id="register-username" type="text" placeholder="Username" class="auth-input">
+                <input id="register-email" type="email" placeholder="Email" class="auth-input">
+                <input id="register-password" type="password" placeholder="Password" class="auth-input">
+                <input id="register-confirm-password" type="password" placeholder="Confirm Password" class="auth-input">
+                <button id="register-submit" class="auth-btn auth-btn--primary">Register</button>
+                <p class="auth-toggle">Already have an account? <button id="toggle-login" class="toggle-link">Login</button></p>
+                <div id="register-error" class="auth-error"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

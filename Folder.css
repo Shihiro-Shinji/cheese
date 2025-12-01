@@ -1,0 +1,345 @@
+/* Folder.css - Styles for the File Manager page (Folder.html) */
+
+.folder-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  /* absolute positioning so you can control exact placement inside .Frame-box */
+  position: absolute;
+  top: 110px; /* adjust this to move the box vertically */
+  left: 36%;
+  transform: translateX(-50%); /* center horizontally */
+  width: 1100px;
+  height: 400px;
+  min-height: 400px;
+  max-height: 730px;
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  transition: height 200ms ease;
+}
+
+.folder-manager__header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.folder-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.view-toggle-btn, .create-folder-btn {
+  background: rgba(65, 105, 225, 0.12);
+  color: #9cf;
+  border: 1px solid rgba(65, 105, 225, 0.3);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 160ms ease;
+}
+
+.view-toggle-btn:hover, .create-folder-btn:hover {
+  background: rgba(65, 105, 225, 0.2);
+  border-color: rgba(65, 105, 225, 0.5);
+  color: #dff;
+}
+
+.folder-breadcrumb {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.breadcrumb-btn {
+  background: transparent;
+  border: none;
+  color: #9cf;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 160ms ease;
+  text-decoration: underline;
+}
+
+.breadcrumb-btn:hover:not(:disabled) {
+  background: rgba(65, 105, 225, 0.1);
+  color: #dff;
+}
+
+.breadcrumb-btn:disabled {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  cursor: default;
+  font-weight: 600;
+}
+
+/* File List Table View */
+.file-list-container {
+  overflow-x: auto;
+}
+
+.file-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.file-table thead {
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(65, 105, 225, 0.2);
+}
+
+.file-table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+}
+
+.file-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  transition: all 160ms ease;
+}
+
+.file-table tbody tr:hover {
+  background: rgba(65, 105, 225, 0.06);
+}
+
+.file-table td {
+  padding: 12px;
+  color: rgba(255,255,255,0.9);
+}
+
+.file-name {
+  cursor: pointer;
+  color: #9cf;
+  transition: color 160ms ease;
+}
+
+.file-name:hover {
+  color: #dff;
+  text-decoration: underline;
+}
+
+.folder-row .file-name {
+  font-weight: 500;
+}
+
+.file-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 4px 8px;
+  border: none;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 160ms ease;
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.action-btn:hover {
+  background: rgba(65, 105, 225, 0.15);
+}
+
+.action-btn.delete-btn:hover {
+  background: rgba(255, 0, 0, 0.15);
+}
+
+/* File Grid View */
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.file-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 8px;
+  transition: all 160ms ease;
+  cursor: pointer;
+}
+
+/* highlight droppable folder */
+.drop-target {
+  outline: 2px dashed rgba(65,105,225,0.6);
+  background: rgba(65,105,225,0.04);
+}
+
+.file-card:hover {
+  background: rgba(65, 105, 225, 0.08);
+  border-color: rgba(65, 105, 225, 0.3);
+  transform: translateY(-2px);
+}
+
+.file-card__icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.file-card__name {
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.9);
+  word-break: break-word;
+  max-height: 40px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-card__size {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.file-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.card-action-btn {
+  padding: 4px 8px;
+  border: none;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 160ms ease;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.card-action-btn:hover {
+  background: rgba(65, 105, 225, 0.15);
+}
+
+/* Context Menu */
+.context-menu {
+  position: fixed;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: #0a0a0a;
+  border: 1px solid rgba(65, 105, 225, 0.3);
+  border-radius: 8px;
+  padding: 8px;
+  z-index: 10000;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.context-menu button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 8px 12px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 160ms ease;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.context-menu button:hover {
+  background: rgba(65, 105, 225, 0.2);
+  color: #dff;
+}
+
+/* Height adjustment buttons */
+.height-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.height-btn {
+  background: rgba(65, 105, 225, 0.12);
+  color: #9cf;
+  border: 1px solid rgba(65, 105, 225, 0.3);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 160ms ease;
+}
+
+.height-btn:hover {
+  background: rgba(65, 105, 225, 0.2);
+  border-color: rgba(65, 105, 225, 0.5);
+  color: #dff;
+}
+
+.height-btn:active {
+  transform: scale(0.95);
+}
+
+/* Resize handle at bottom of folder-manager */
+.folder-manager::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: ns-resize;
+  background: linear-gradient(to bottom, rgba(65, 105, 225, 0.1), rgba(65, 105, 225, 0.2));
+  border-radius: 0 0 16px 16px;
+  transition: all 160ms ease;
+}
+
+.folder-manager::after:hover {
+  background: linear-gradient(to bottom, rgba(65, 105, 225, 0.2), rgba(65, 105, 225, 0.4));
+  height: 12px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .file-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+  
+  .file-table {
+    font-size: 0.85rem;
+  }
+  
+  .file-table th, .file-table td {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .file-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+  
+  .folder-controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .view-toggle-btn, .create-folder-btn {
+    width: 100%;
+  }
+}

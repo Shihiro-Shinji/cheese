@@ -1,0 +1,573 @@
+body {
+    background-color: black;
+    color: rgb(255, 255, 255);
+}
+
+.Frame-box {
+    background-color: rgb(32, 32, 32);
+    border-radius: 24px;
+    width: calc(100vw - 48px);
+    height: calc(100vh - 50px);
+    margin: 25px auto;
+    box-sizing: border-box;
+    padding: 30px;
+    position: relative; /* allow absolute-positioned decorations inside */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* decorative background ellipse that extends above the frame */
+.Frame-box::before {
+    content: '';
+    position: absolute;
+    left: 75%;
+    top: 0px; /* move it up so it extends past the top of the frame */
+    transform: translateX(-50%);
+    width: 760px; /* adjust as needed */
+    height: 520px; /* keep aspect-like size; SVG will scale to this box */
+    background-image: url('../Images/Boxes/Box Design Ellipse.svg');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: contain;
+    pointer-events: none;
+    z-index: 0; /* behind the frame content */
+    opacity: 1;
+}
+
+/* ensure frame children appear above the decorative background */
+.Frame-box > * {
+    position: relative;
+    z-index: 2;
+}
+
+.Frame-box .icon {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+}
+
+
+.Frame-box .header-row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.Frame-box .header-row h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.Frame-box .left-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-left: 16px;
+}
+
+.selection-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.selection-wrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+}
+
+.selection-wrap .selection {
+    width: 48px;
+    height: 48px;
+    display: block;
+}
+
+/* decorative ellipse anchored to the selection spot (painted behind the icon) */
+.selection-wrap .ellipse-spot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /* center the ellipse on the selection, then lift it slightly up */
+    transform: translate(-40%, -10%) translateY(-30%);
+    /* use the SVG's intrinsic/original size */
+    width: auto;
+    height: auto;
+    z-index: 0; /* behind the icon */
+    pointer-events: none;
+    display: block;
+    object-fit: contain;
+    object-position: center top;
+}
+
+.selection-wrap .selection {
+    position: relative;
+    z-index: 2; /* ensure icon sits above the ellipse */
+}
+
+/* decorative box in the top-right corner of the frame */
+.box-top-right {
+    position: absolute;
+    top: 90px;
+    right: 18px;
+    width: 500px; /* reasonable default — change if you want it larger/smaller */
+    height: auto;
+    pointer-events: none;
+    z-index: 0; /* sit behind interactive UI elements */
+    display: block;
+    object-fit: contain;
+}
+
+/* Storage overlay box (transparent) - suitable for absolute positioning over decorative SVG */
+.box-storage {
+  position: absolute;
+  top: 200px;
+  right: 270px;
+  width: 200px;
+  color: #eaf2ff;
+  padding: 10px;
+  z-index: 5;
+  font-size: 30px;
+  pointer-events: auto; /* allow manual interactions if needed */
+}
+.box-storage__title {
+  font-weight: 600;
+  color: #bfe0ff;
+  margin-bottom: 8px;
+}
+.box-storage__numbers {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+.box-storage__bar {
+  background: rgba(255,255,255,0.04);
+  height: 8px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.box-storage__fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(65,105,225,0.95), rgba(106,143,255,0.95));
+  transition: width 300ms ease;
+}
+
+/* Toast (in case page CSS is present) */
+.auth-toast { position: fixed; right: 20px; bottom: 24px; background: rgba(0,0,0,0.72); color: #fff; padding: 10px 14px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.6); z-index: 12000; font-size: 0.95rem; opacity: 0; transform: translateY(8px); transition: opacity 220ms ease, transform 220ms ease; }
+.auth-toast.show { opacity: 1; transform: translateY(0); }
+
+/* generic decorative box utilities */
+.box {
+    position: absolute;
+    pointer-events: none;
+    display: block;
+    z-index: 0; /* keep behind interactive UI */
+    height: auto;
+    object-fit: contain;
+}
+
+/* size utilities */
+.box--sm { width: 180px; }
+.box--md { width: 320px; }
+.box--lg { width: 520px; }
+
+/* position helpers */
+.box--tl { top: 20px; left: 20px; }
+.box--tr { top: 20px; right: 20px; }
+.box--br { bottom: 20px; right: 20px; }
+.box--bl { bottom: 20px; left: 20px; }
+.box--center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* lower visual emphasis for background boxes (optional) */
+.box--dim { opacity: 0.9; }
+
+/* content grid for info boxes */
+.content-grid {
+    display: grid;
+    /* left two flexible columns + a narrower right column for stacked right-side card */
+    grid-template-columns: 1fr 1fr 320px;
+    grid-auto-rows: minmax(80px, auto);
+    gap: 24px;
+    margin-top: 18px;
+    padding: 8px 4px;
+}
+
+/* base info box style */
+.info-box {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    color: #fff;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    cursor: default;
+}
+
+.info-box:focus {
+    outline: none;
+    transform: translateY(2px);
+}
+
+.info-box:hover {
+    transform: translateY(6px);
+}
+
+.info-box--sm { height: 96px; }
+.info-box--md { height: 130px; }
+.info-box--lg { height: 220px; grid-column: 1 / span 2; }
+
+/* explicit placement helpers to match reference layout */
+.area-1 { grid-column: 1; grid-row: 1; }
+.area-2 { grid-column: 2; grid-row: 1; }
+.area-3 { grid-column: 3; grid-row: 1; }
+.area-wide { grid-column: 1 / span 2; grid-row: 2; }
+.area-right { grid-column: 3; grid-row: 1 / span 3; }
+.area-4 { grid-column: 1; grid-row: 3; }
+
+/* single-center helper: make the lone box sit centered and span the main content column */
+.single-center {
+  position: absolute;
+  top: -405px;
+  left: 6%;
+  width: 275px;
+  /* remove grid placement rules (grid-column/grid-row) if present */
+}
+
+.info-title { margin: 0; font-size: 1rem; font-weight: 600; opacity: 0.95; }
+.info-sub { margin: 6px 0 0 0; font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+
+.chart-placeholder {
+    flex: 1 1 auto;
+    background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.32));
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+/* responsive: stack columns on narrow screens */
+@media (max-width: 900px) {
+    .content-grid { grid-template-columns: repeat(2, 1fr); }
+    .info-box--lg { grid-column: span 2; }
+}
+@media (max-width: 560px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .info-box--lg { grid-column: span 1; }
+}
+
+/* Put design rectangle behind the Home icon using CSS ::before */
+.home-wrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-wrap::before {
+    content: '';
+    position: absolute;
+    /* draw a rounded rectangle using CSS so no external SVG is needed */
+    inset: 0;
+    background-color: rgba(65, 105, 225, 0.08); /* #4169E1 at 8% opacity */
+    border-radius: 15px; /* matches SVG rx="15" */
+    z-index: 0;
+    pointer-events: none;
+}
+
+.home-wrap .home {
+    position: relative;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    display: block;
+}
+
+/* button wrapper for icons */
+.icon-btn {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px; /* same as wraps so all icons align */
+    height: 56px;
+    cursor: pointer;
+    border-radius: 8px;
+    /* smooth hover/press animation */
+    transition: transform 160ms cubic-bezier(.2,.9,.2,1), opacity 160ms ease;
+    will-change: transform, opacity;
+}
+
+.icon-btn:focus:not(:focus-visible) {
+    /* hide the focus ring for mouse users */
+    outline: none;
+    box-shadow: none;
+}
+.icon-btn:focus-visible {
+    /* keep a visible focus ring for keyboard users */
+    outline: 2px solid rgba(65,105,225,0.6);
+    outline-offset: 2px;
+}
+
+.icon-btn img { display: block; }
+/* ensure images inside the button are vertically centered (override any other align-self) */
+.icon-btn img { align-self: center; }
+
+/* Hover: slightly transparent and move down a bit for a tactile feel */
+.icon-btn:hover {
+    opacity: 0.88;
+    transform: translateY(4px);
+}
+
+/* Pressed/active state: slightly more pronounced */
+.icon-btn:active {
+    opacity: 0.82;
+    transform: translateY(6px);
+}
+
+
+
+.icon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 8px;
+    align-items: center;
+    width: 56px; /* match selection-wrap width so icons sit directly under the selection */
+    /* nudge the icon column slightly left to better align under the selection */
+    margin-left: -14px;
+}
+
+.icon-list .icon.small {
+    width: 36px;
+    height: 36px;
+    display: block;
+}
+
+/* decorative ellipse at the top of the frame, positioned above the selection */
+/* removed top-level .ellipse-top (using .selection-wrap .ellipse-spot) */
+
+.Frame-box { overflow: visible; }
+
+/* Upload panel styles (files panel removed) */
+#upload-panel, .upload-panel {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.upload-panel__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.upload-panel__box {
+  position: relative;
+  background: #1a1a1a;
+  color: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 720px;
+  width: 90%;
+  max-height: 80%;
+  overflow: auto;
+  z-index: 2;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+}
+
+.upload-panel__box h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.2rem;
+}
+
+.upload-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.upload-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.upload-drop-zone {
+  border: 2px dashed rgba(65, 105, 225, 0.5);
+  border-radius: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 200ms ease;
+  background: rgba(65, 105, 225, 0.02);
+  margin-bottom: 16px;
+}
+
+.upload-drop-zone:hover {
+  border-color: rgba(65, 105, 225, 0.8);
+  background: rgba(65, 105, 225, 0.04);
+}
+
+.upload-drop-zone.drag-over {
+  border-color: #4169e1;
+  background: rgba(65, 105, 225, 0.12);
+  transform: scale(1.02);
+}
+
+.upload-drop-zone p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+}
+
+.upload-status {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 8px 0;
+  min-height: 18px;
+}
+
+/* Auth Styles */
+.auth-input {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: rgba(65, 105, 225, 0.1);
+  border: 1px solid rgba(65, 105, 225, 0.3);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  transition: all 160ms ease;
+  box-sizing: border-box;
+}
+
+.auth-input:hover {
+  background: rgba(65, 105, 225, 0.15);
+  border-color: rgba(65, 105, 225, 0.5);
+}
+
+.auth-input:focus {
+  outline: none;
+  background: rgba(65, 105, 225, 0.2);
+  border-color: rgba(65, 105, 225, 0.7);
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(65, 105, 225, 0.12);
+  border: 1px solid rgba(65, 105, 225, 0.3);
+  color: #9cf;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 160ms ease;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.auth-btn:hover {
+  background: rgba(65, 105, 225, 0.2);
+  border-color: rgba(65, 105, 225, 0.5);
+  color: #dff;
+}
+
+.auth-btn--primary {
+  background: rgba(65, 105, 225, 0.2);
+  border-color: rgba(65, 105, 225, 0.5);
+  color: #dff;
+  margin-bottom: 12px;
+}
+
+.auth-btn--primary:hover {
+  background: rgba(65, 105, 225, 0.3);
+  border-color: rgba(65, 105, 225, 0.7);
+}
+
+.auth-toggle {
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.toggle-link {
+  background: none;
+  border: none;
+  color: #9cf;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.85rem;
+  transition: color 160ms ease;
+  padding: 0;
+}
+
+.toggle-link:hover {
+  color: #dff;
+}
+
+.auth-error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: 8px;
+  text-align: center;
+  min-height: 20px;
+}
+
+.auth-success {
+  color: #6bff6b;
+}
+
+/* Header login button - positioned above design box */
+.auth-btn-header {
+  position: absolute;
+  top: 30px;
+  right: 60px;
+  padding: 10px 16px;
+  background: rgba(65, 105, 225, 0.15);
+  border: 1px solid rgba(65, 105, 225, 0.4);
+  color: #9cf;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 200ms ease;
+  z-index: 100;
+}
+
+.auth-btn-header:hover {
+  background: rgba(65, 105, 225, 0.25);
+  border-color: rgba(65, 105, 225, 0.6);
+  color: #dff;
+  transform: translateY(-2px);
+}
+
