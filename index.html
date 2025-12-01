@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Student File Upload</title>
+
+    <link rel="stylesheet" href="../CSS/Dashboard.css">
+</head>
+
+<body>
+
+    <div class="Frame-box">
+        <!-- Login button positioned above design box -->
+        <button id="login-btn-header" class="auth-btn-header" aria-label="Login/Register" title="Login or Register">🔐 Sign In</button>
+
+        <!-- decorative box placed at the top-right of the frame -->
+        <img class="box-top-right" src="../Images/Boxes/Box Design 1.svg" alt="" aria-hidden="true" />
+        <!-- Storage summary overlay (shows max/used/free) -->
+        <div class="box-storage" id="box-storage" aria-hidden="false">
+            <div class="box-storage__title">Storage</div>
+            <div class="box-storage__numbers">
+                <div id="storage-max">Max: —</div>
+                <div id="storage-used">Used: —</div>
+                <div id="storage-free">Free: —</div>
+            </div>
+            <div class="box-storage__bar">
+                <div id="storage-bar-fill" class="box-storage__fill" style="width:0%"></div>
+            </div>
+        </div>
+    <!-- additional decorative boxes (examples) removed per request -->
+            <div class="header-row">
+                <div class="left-column">
+                    <div class="selection-row">
+                        <div class="selection-wrap" aria-hidden="false">
+                            <!-- decorative ellipse anchored to the selection spot -->
+                            <img class="ellipse-spot" src="../Images/Icons/Ellipse 1.svg" alt="" aria-hidden="true" />
+                            <img class="icon selection" src="../Images/Icons/Selection.svg" alt="Selection icon" />
+                        </div>
+                        <h1>Offline Student File Upload</h1>
+                    </div>
+
+                    <nav class="icon-list" aria-label="Main icons">
+                        <div class="home-wrap">
+                            <!-- design rectangle will be drawn with CSS ::before -->
+                            <button class="icon-btn" aria-label="Home" title="Home">
+                                <img class="icon small home" src="../Images/Icons/Home Icon Selected.svg" alt="Home" />
+                            </button>
+                        </div>
+
+                        <button class="icon-btn" aria-label="Upload" title="Upload">
+                            <img class="icon small" src="../Images/Icons/Upload icon.svg" alt="Upload" />
+                        </button>
+
+                        <a href="./Folder.html">
+                        <button class="icon-btn" aria-label="Folder" title="Folder">
+                            <img class="icon small" src="../Images/Icons/Folder Icon.svg" alt="Folder" />
+                        </button>
+                        </a>
+
+                        <a href="./Settings.html">
+                        <button class="icon-btn" aria-label="Settings" title="Settings">
+                            <img class="icon small" src="../Images/Icons/Settings icon.svg" alt="Settings" />
+                        </button>
+                        </a>
+
+                        <a href="./About.html">
+                        <button class="icon-btn" aria-label="About" title="About">
+                            <img class="icon small" src="../Images/Icons/About icon.svg" alt="About" />
+                        </button>
+                        </a>
+
+                    </nav>
+                </div>
+            </div>
+
+        <!-- main content: info boxes grid -->
+        <main class="content-grid" aria-live="polite">
+
+            <section class="info-box info-box--md single-center" style="font-size: 21px;" tabindex="0" aria-label="Main box" id="NetStat">
+                Status : Offline<br>
+                Connection : Unknown
+            </section>
+
+            <section class="info-box info-box--md single-center" style="top: -405px; left: 25%; font-size: 21px;" tabindex="0" aria-label="Secondary box" id="upload-status-box">Status: Idle</section>
+            <section class="info-box info-box--md single-center" style="top: -405px; left: 44%;" tabindex="0" aria-label="Tertiary box">
+                <section class="info-box info-box--md single-center" style="top: 410px; left: -220%; width: 500px; font-size: 21px;" tabindex="0" aria-label="Secondary box">How To Get Started? Press The Upload Icon On The Left Side To Select/Drop A File To Upload And Then View It In Folders Icon </section>
+                <div id="progress-bar-container" style="width: 100%; height: 40px; background: rgba(65, 105, 225, 0.1); border-radius: 8px; overflow: visible; border: 1px solid rgba(65, 105, 225, 0.3); position: relative;">
+                    <div id="progress-bar-fill" style="height: 100%; width: 0%; background: linear-gradient(90deg, #4169e1, #6a8fff); transition: width 300ms ease; border-radius: 8px;"></div>
+                    <div id="progress-text" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-weight: bold; font-size: 14px; text-shadow: 0 2px 4px rgba(0,0,0,0.9); z-index: 10; pointer-events: none;">0%</div>
+                </div>
+            </section>
+            <section class="info-box info-box--md single-center" style="top: -200px; left: 6%; width: 962px; font-size: 21px;" tabindex="0" aria-label="Tertiary box">Offline Student File Transfer helps you keep work moving during poor network conditions. You share files on your device first so your work stays uninterrupted. The system holds your files locally until your connection improves, then starts the upload on its own. You see clear progress for each stage and you avoid repeat uploads or stalled tasks.</section>
+            
+            <!-- User status moved to header/login button; removed embedded login box to declutter the wide info area -->
+        </main>
+
+        <!-- Upload panel with drag-drop zone -->
+        <div id="upload-panel" class="upload-panel" aria-hidden="true" style="display:none;">
+            <div class="upload-panel__backdrop"></div>
+            <div class="upload-panel__box" role="dialog" aria-modal="true" aria-label="Upload files">
+                <button id="upload-close" class="upload-close" aria-label="Close">×</button>
+                <h3>Upload Files</h3>
+                <div id="upload-drop-zone" class="upload-drop-zone" tabindex="0">
+                    <p>Drag files here or click to select</p>
+                </div>
+                <input id="upload-input" type="file" multiple style="display:none;" />
+                <div id="upload-status" class="upload-status"></div>
+            </div>
+        </div>
+
+        <!-- Login Panel -->
+        <div id="login-panel" class="upload-panel" aria-hidden="true" style="display:none;">
+            <div class="upload-panel__backdrop"></div>
+            <div class="upload-panel__box" role="dialog" aria-modal="true" aria-label="Login">
+                <button id="login-close" class="upload-close" aria-label="Close">×</button>
+                <h3>Login</h3>
+                <div id="login-form-container">
+                    <input id="login-email" type="text" placeholder="Email or Username" class="auth-input">
+                    <input id="login-password" type="password" placeholder="Password" class="auth-input">
+                    <button id="login-submit" class="auth-btn auth-btn--primary">Login</button>
+                    <p class="auth-toggle">Don't have an account? <button id="toggle-register" class="toggle-link">Register</button></p>
+                    <div id="login-error" class="auth-error"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Panel -->
+        <div id="register-panel" class="upload-panel" aria-hidden="true" style="display:none;">
+            <div class="upload-panel__backdrop"></div>
+            <div class="upload-panel__box" role="dialog" aria-modal="true" aria-label="Register">
+                <button id="register-close" class="upload-close" aria-label="Close">×</button>
+                <h3>Register</h3>
+                <div id="register-form-container">
+                    <input id="register-username" type="text" placeholder="Username" class="auth-input">
+                    <input id="register-email" type="email" placeholder="Email" class="auth-input">
+                    <input id="register-password" type="password" placeholder="Password" class="auth-input">
+                    <input id="register-confirm-password" type="password" placeholder="Confirm Password" class="auth-input">
+                    <button id="register-submit" class="auth-btn auth-btn--primary">Register</button>
+                    <p class="auth-toggle">Already have an account? <button id="toggle-login" class="toggle-link">Login</button></p>
+                    <div id="register-error" class="auth-error"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Files panel removed (moved to Folder.html) -->
+
+    </div>
+
+
+    <!-- scripts -->
+
+    <script src="../JS/upload-db.js"></script>
+    <script src="../JS/dashboard-upload-ui.js" defer></script>
+    <script src="../JS/auth-manager.js" defer></script>
+    <script src="../JS/upload-tracker.js" defer></script>
+    <script src="../JS/keyboard-shortcuts.js" defer></script>
+    <script src="../JS/apply-settings.js" defer></script>
+    <script src="../JS/storage-panel.js" defer></script>
+    <script src="../JS/upload-icon-animation.js" defer></script>
+
+    <script>
+    (function () {
+      const box = document.getElementById("NetStat");
+
+      function updateStatus() {
+        if (!box) return; // element missing — nothing to update
+        const online = navigator.onLine;
+        const statusText = online ? "Online" : "Offline";
+
+        let strength = "Unknown";
+        const info = navigator.connection || navigator.webkitConnection || navigator.mozConnection;
+
+        if (info && typeof info.downlink === 'number') {
+          if (info.downlink < 1) strength = "Weak";
+          else if (info.downlink < 5) strength = "Moderate";
+          else strength = "Strong";
+        }
+
+        box.innerHTML = "Status: " + statusText + "<br>Connection: " + strength;
+      }
+
+      window.addEventListener("online", updateStatus);
+      window.addEventListener("offline", updateStatus);
+      if (navigator.connection && typeof navigator.connection.addEventListener === 'function') {
+        navigator.connection.addEventListener('change', updateStatus);
+      }
+
+      // initial run
+      updateStatus();
+    })();
+    </script>
+
+</body>
+</html>
